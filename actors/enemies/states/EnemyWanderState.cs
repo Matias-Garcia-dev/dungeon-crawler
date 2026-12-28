@@ -20,6 +20,12 @@ public partial class EnemyWanderState : EnemyState
 
 	public override void PhysicsUpdate(double delta)
 	{
+		if (Enemy.CanSeePlayer())
+		{
+			Machine.TransitionTo<EnemyAlertState>();
+			return;
+		}
+
 		_timeLeft -= delta;
 		if (_timeLeft <= 0)
 		{
@@ -32,7 +38,9 @@ public partial class EnemyWanderState : EnemyState
 		Enemy.Velocity = _direction * Enemy.Speed;
 		Enemy.MoveAndSlide();
 
-		if (Enemy.GetSlideCollisionCount() > 0)
+		// Barely moving while trying to walk means there is a wall in the way.
+		bool walking = _direction != Vector2.Zero;
+		if (walking && Enemy.GetRealVelocity().Length() < Enemy.Speed * 0.5f)
 			Rest();
 	}
 
