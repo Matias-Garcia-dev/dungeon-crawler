@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/HeartPickup.cs" id="1_pickup"]
+[ext_resource type="Texture2D" uid="uid://b4bq53deh2t30" path="res://assets/Ninja Adventure - Asset Pack/Items/Potion/Heart.png" id="2_heart"]
+
+[sub_resource type="RectangleShape2D" id="Shape_pickup"]
+size = Vector2(12, 12)
+
+[node name="HeartPickup" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("1_pickup")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(-4, -4)
+texture = ExtResource("2_heart")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_pickup")

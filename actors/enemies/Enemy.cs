@@ -9,6 +9,10 @@ public partial class Enemy : CharacterBody2D
 
 	[Export] public float SightRadius = 0f; // pixels; 0 = never chases the player
 	[Export(PropertyHint.Range, "0,360,5,degrees")] public float SightAngle = 90f; // full width of the vision cone
+	[Export] public bool ShowSightCone = false; // for testing: draws the cone during play
+
+	[Export] public PackedScene Drop; // item left behind on death; empty = nothing
+	[Export(PropertyHint.Range, "0,1,0.05")] public float DropChance = 0.5f;
 
 	public AnimatedSprite2D Sprite { get; private set; } = null!;
 	public Sprite2D AlertIcon { get; private set; } = null!;
@@ -65,10 +69,10 @@ public partial class Enemy : CharacterBody2D
 		QueueRedraw();
 	}
 
-	// Shows the vision cone when Debug > Visible Collision Shapes is on.
+	// Shows the vision cone when ShowSightCone or Debug > Visible Collision Shapes is on.
 	public override void _Draw()
 	{
-		if (SightRadius <= 0 || !GetTree().DebugCollisionsHint)
+		if (SightRadius <= 0 || !(ShowSightCone || GetTree().DebugCollisionsHint))
 			return;
 
 		const int Steps = 16;
@@ -77,7 +81,17 @@ public partial class Enemy : CharacterBody2D
 		for (int i = 0; i <= Steps; i++)
 			points[i + 1] = Facing.Rotated(-width / 2f + width * i / Steps) * SightRadius;
 
-		DrawColoredPolygon(points, new Color(1, 0, 0, 0.25f));
+		DrawColoredPolygon(points, new Color(1, 0, 0, 0.45f));
+	}
+
+	public void TryDropItem()
+	{
+		if (Drop == null || GD.Randf() >= DropChance)
+			return;
+
+		var item = Drop.Instantiate<Node2D>();
+		item.Position = Position;
+		AddSibling(item);
 	}
 
 	private void OnHurt(HitboxComponent hitbox)

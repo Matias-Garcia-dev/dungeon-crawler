@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://actors/enemies/states/EnemyChaseState.cs" id="11_chase"]
 [ext_resource type="Script" path="res://actors/enemies/states/EnemyAlertState.cs" id="12_alert"]
 [ext_resource type="Texture2D" uid="uid://c0vrpa8awl708" path="res://assets/Ninja Adventure - Asset Pack/Ui/Emote/emote22.png" id="13_emote"]
+[ext_resource type="PackedScene" path="res://items/heart_pickup.tscn" id="14_heart"]
 
 [sub_resource type="AtlasTexture" id="Smoke_0"]
 atlas = ExtResource("2_smoke")
@@ -210,6 +211,7 @@ collision_layer = 4
 motion_mode = 1
 script = ExtResource("3_enemy")
 SightRadius = 56.0
+Drop = ExtResource("14_heart")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
