@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cxdubcpnt0idl"]
+
+[ext_resource type="PackedScene" uid="uid://bt1gx38lvcdtr" path="res://world/rooms/room_01.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ki8bwon3dcla" path="res://actors/player/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" path="res://actors/enemies/slime/slime.tscn" id="3_slime"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="4_hud"]
+
+[node name="main" type="Node2D" unique_id=784844640]
+y_sort_enabled = true
+
+[node name="Room01" parent="." unique_id=1033600596 instance=ExtResource("1_0xm2m")]
+
+[node name="player" parent="." unique_id=1125159352 instance=ExtResource("2_h2yge")]
+position = Vector2(40, 40)
+
+[node name="Slime" parent="." instance=ExtResource("3_slime")]
+position = Vector2(120, 40)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1894107533]
+anchor_mode = 0
+
+[node name="Hud" parent="." node_paths=PackedStringArray("Player") instance=ExtResource("4_hud")]
+Player = NodePath("../player")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/Hud.cs" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://b3edh3pldfhju" path="res://assets/Ninja Adventure - Asset Pack/Ui/Receptacle/Heart.png" id="2_heart"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+HeartSheet = ExtResource("2_heart")
+
+[node name="Hearts" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 52.0
+offset_bottom = 20.0
+theme_override_constants/separation = 0

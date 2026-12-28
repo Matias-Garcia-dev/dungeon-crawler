@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cf51bjx2h5krw" path="res://assets/Ninja Adventure - Asset Pack/Actor/Monster/Slime/Slime.png" id="1_slime"]
+[ext_resource type="Texture2D" uid="uid://d2mbgd62gey4q" path="res://assets/Ninja Adventure - Asset Pack/FX/Smoke/Smoke/SpriteSheet.png" id="2_smoke"]
+[ext_resource type="Script" path="res://actors/enemies/Enemy.cs" id="3_enemy"]
+[ext_resource type="Script" path="res://components/HealthComponent.cs" id="4_health"]
+[ext_resource type="Script" path="res://components/HurtboxComponent.cs" id="5_hurtbox"]
+[ext_resource type="Script" path="res://components/StateMachine.cs" id="6_machine"]
+[ext_resource type="Script" path="res://actors/enemies/states/EnemyWanderState.cs" id="7_wander"]
+[ext_resource type="Script" path="res://actors/enemies/states/EnemyHurtState.cs" id="8_hurt"]
+[ext_resource type="Script" path="res://actors/enemies/states/EnemyDeathState.cs" id="9_death"]
+[ext_resource type="Script" path="res://components/HitboxComponent.cs" id="10_hitbox"]
+
+[sub_resource type="AtlasTexture" id="Smoke_0"]
+atlas = ExtResource("2_smoke")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Smoke_1"]
+atlas = ExtResource("2_smoke")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Smoke_2"]
+atlas = ExtResource("2_smoke")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Smoke_3"]
+atlas = ExtResource("2_smoke")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Smoke_4"]
+atlas = ExtResource("2_smoke")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Smoke_5"]
+atlas = ExtResource("2_smoke")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="Walk_down_0"]
+atlas = ExtResource("1_slime")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_down_1"]
+atlas = ExtResource("1_slime")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_down_2"]
+atlas = ExtResource("1_slime")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_down_3"]
+atlas = ExtResource("1_slime")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_up_0"]
+atlas = ExtResource("1_slime")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_up_1"]
+atlas = ExtResource("1_slime")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_up_2"]
+atlas = ExtResource("1_slime")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_up_3"]
+atlas = ExtResource("1_slime")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_left_0"]
+atlas = ExtResource("1_slime")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_left_1"]
+atlas = ExtResource("1_slime")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_left_2"]
+atlas = ExtResource("1_slime")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_left_3"]
+atlas = ExtResource("1_slime")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_right_0"]
+atlas = ExtResource("1_slime")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_right_1"]
+atlas = ExtResource("1_slime")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_right_2"]
+atlas = ExtResource("1_slime")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Walk_right_3"]
+atlas = ExtResource("1_slime")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slime"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Smoke_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Smoke_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Smoke_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Smoke_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Smoke_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Smoke_5")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Walk_down_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_down_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_down_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_down_3")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Walk_up_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_up_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_up_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_up_3")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Walk_left_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_left_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_left_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_left_3")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Walk_right_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_right_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_right_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_right_3")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_hurtbox"]
+size = Vector2(14, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_touch"]
+size = Vector2(10, 8)
+
+[node name="Slime" type="CharacterBody2D"]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("3_enemy")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_slime")
+animation = &"walk_down"
+autoplay = "walk_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("Shape_body")
+
+[node name="Health" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("Health")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("5_hurtbox")
+Health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 1)
+shape = SubResource("Shape_hurtbox")
+
+[node name="TouchHitbox" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("10_hitbox")
+Active = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchHitbox"]
+position = Vector2(0, 2)
+shape = SubResource("Shape_touch")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("InitialState")]
+script = ExtResource("6_machine")
+InitialState = NodePath("Wander")
+
+[node name="Wander" type="Node" parent="StateMachine"]
+script = ExtResource("7_wander")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("8_hurt")
+
+[node name="Death" type="Node" parent="StateMachine"]
+script = ExtResource("9_death")
