@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="5_pause"]
 [ext_resource type="PackedScene" path="res://ui/game_over_menu.tscn" id="6_game_over"]
+[ext_resource type="Script" path="res://world/EnemySpawner.cs" id="7_spawner"]
+[ext_resource type="PackedScene" path="res://ui/win_menu.tscn" id="8_win"]
 
 [node name="main" type="Node2D" unique_id=784844640]
 y_sort_enabled = true
@@ -15,16 +17,36 @@ y_sort_enabled = true
 [node name="player" parent="." unique_id=1125159352 instance=ExtResource("2_h2yge")]
 position = Vector2(40, 40)
 
-[node name="Slime" parent="." instance=ExtResource("3_slime")]
+[node name="SlimeSpawner" type="Node2D" parent="." node_paths=PackedStringArray("Player")]
+y_sort_enabled = true
+script = ExtResource("7_spawner")
+EnemyScene = ExtResource("3_slime")
+Player = NodePath("../player")
+
+[node name="Delay" type="Timer" parent="SlimeSpawner"]
+wait_time = 1.5
+one_shot = true
+
+[node name="SpawnPoint1" type="Marker2D" parent="SlimeSpawner"]
 position = Vector2(120, 40)
+
+[node name="SpawnPoint2" type="Marker2D" parent="SlimeSpawner"]
+position = Vector2(60, 142)
+
+[node name="SpawnPoint3" type="Marker2D" parent="SlimeSpawner"]
+position = Vector2(250, 140)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1894107533]
 anchor_mode = 0
 
-[node name="Hud" parent="." node_paths=PackedStringArray("Player") instance=ExtResource("4_hud")]
+[node name="Hud" parent="." node_paths=PackedStringArray("Player", "Spawner") instance=ExtResource("4_hud")]
 Player = NodePath("../player")
+Spawner = NodePath("../SlimeSpawner")
 
 [node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
 
 [node name="GameOverMenu" parent="." node_paths=PackedStringArray("Player") instance=ExtResource("6_game_over")]
 Player = NodePath("../player")
+
+[node name="WinMenu" parent="." node_paths=PackedStringArray("Spawner") instance=ExtResource("8_win")]
+Spawner = NodePath("../SlimeSpawner")

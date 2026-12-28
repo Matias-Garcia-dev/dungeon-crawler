@@ -3,6 +3,8 @@ using Godot;
 // Shared by all enemies. Each enemy scene sets its own sprite, speed and health.
 public partial class Enemy : CharacterBody2D
 {
+	[Signal] public delegate void DiedEventHandler();
+
 	[Export] public float Speed = 25f; // pixels per second
 
 	[Export] public float SightRadius = 0f; // pixels; 0 = never chases the player
@@ -86,6 +88,7 @@ public partial class Enemy : CharacterBody2D
 		{
 			_touchHitbox.Active = false; // the smoke puff must not hurt
 			_stateMachine.TransitionTo<EnemyDeathState>();
+			EmitSignal(SignalName.Died);
 		}
 		else
 		{
