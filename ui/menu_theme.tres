@@ -1,0 +1,68 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://ui/menu_font.fnt" id="1_font"]
+[ext_resource type="Texture2D" uid="uid://itmagagc7ar0" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Theme Wood/button_normal.png" id="2_normal"]
+[ext_resource type="Texture2D" uid="uid://g116qmvm5sec" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Theme Wood/button_hover.png" id="3_hover"]
+[ext_resource type="Texture2D" uid="uid://t7j8em1ljge5" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Theme Wood/button_pressed.png" id="4_pressed"]
+[ext_resource type="Texture2D" uid="uid://cekumekmmtni6" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Theme Wood/nine_path_bg.png" id="5_panel"]
+
+[sub_resource type="StyleBoxTexture" id="Normal"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_normal")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Hover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = ExtResource("3_hover")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Pressed"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = ExtResource("4_pressed")
+texture_margin_left = 4.0
+texture_margin_top = 3.0
+texture_margin_right = 4.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("5_panel")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 8
+Button/colors/font_color = Color(0.16, 0.1, 0.1, 1)
+Button/colors/font_focus_color = Color(0.16, 0.1, 0.1, 1)
+Button/colors/font_hover_color = Color(0.16, 0.1, 0.1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.93, 0.78, 1)
+Button/colors/font_pressed_color = Color(1, 0.93, 0.78, 1)
+Button/styles/focus = SubResource("Hover")
+Button/styles/hover = SubResource("Hover")
+Button/styles/normal = SubResource("Normal")
+Button/styles/pressed = SubResource("Pressed")
+Label/colors/font_color = Color(1, 0.93, 0.78, 1)
+Label/colors/font_shadow_color = Color(0.08, 0.1, 0.1, 1)
+PanelContainer/styles/panel = SubResource("Panel")
+VBoxContainer/constants/separation = 4

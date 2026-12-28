@@ -264,7 +264,7 @@ size = Vector2(12, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(10, 11)
 
-[node name="player" type="CharacterBody2D" unique_id=1125159352]
+[node name="player" type="CharacterBody2D" unique_id=1125159352 groups=["player"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_ax26v")

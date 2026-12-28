@@ -10,6 +10,9 @@
 [ext_resource type="Script" path="res://actors/enemies/states/EnemyHurtState.cs" id="8_hurt"]
 [ext_resource type="Script" path="res://actors/enemies/states/EnemyDeathState.cs" id="9_death"]
 [ext_resource type="Script" path="res://components/HitboxComponent.cs" id="10_hitbox"]
+[ext_resource type="Script" path="res://actors/enemies/states/EnemyChaseState.cs" id="11_chase"]
+[ext_resource type="Script" path="res://actors/enemies/states/EnemyAlertState.cs" id="12_alert"]
+[ext_resource type="Texture2D" uid="uid://c0vrpa8awl708" path="res://assets/Ninja Adventure - Asset Pack/Ui/Emote/emote22.png" id="13_emote"]
 
 [sub_resource type="AtlasTexture" id="Smoke_0"]
 atlas = ExtResource("2_smoke")
@@ -206,6 +209,7 @@ size = Vector2(10, 8)
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("3_enemy")
+SightRadius = 56.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 unique_name_in_owner = true
@@ -216,6 +220,13 @@ autoplay = "walk_down"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 4)
 shape = SubResource("Shape_body")
+
+[node name="AlertIcon" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+position = Vector2(0, -14.5)
+texture = ExtResource("13_emote")
 
 [node name="Health" type="Node" parent="."]
 unique_name_in_owner = true
@@ -249,6 +260,12 @@ InitialState = NodePath("Wander")
 
 [node name="Wander" type="Node" parent="StateMachine"]
 script = ExtResource("7_wander")
+
+[node name="Alert" type="Node" parent="StateMachine"]
+script = ExtResource("12_alert")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("11_chase")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("8_hurt")

@@ -25,7 +25,13 @@ public partial class EnemyHurtState : EnemyState
 		Enemy.MoveAndSlide();
 
 		_timeLeft -= delta;
-		if (_timeLeft <= 0)
+		if (_timeLeft > 0)
+			return;
+
+		// Getting hit gives the player away, even from behind.
+		if (Enemy.IsPlayerWithin(Enemy.SightRadius))
+			Machine.TransitionTo<EnemyChaseState>();
+		else
 			Machine.TransitionTo<EnemyWanderState>();
 	}
 }

@@ -3,6 +3,9 @@ using Godot;
 // Holds the player's data and helpers. What it does each frame is decided by its states.
 public partial class Player : CharacterBody2D
 {
+	// Emitted once the dead pose has been shown for a moment.
+	[Signal] public delegate void DiedEventHandler();
+
 	[Export] public float Speed = 80f; // pixels per second (screen is 320 wide)
 
 	public HealthComponent Health { get; private set; } = null!;
