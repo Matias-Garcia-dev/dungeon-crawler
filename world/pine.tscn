@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://0br2n1u6idet"]
+
+[ext_resource type="Texture2D" uid="uid://jpj1y6img4vb" path="res://assets/Ninja Adventure - Asset Pack/Backgrounds/Tilesets/TilesetNature.png" id="1_rbcf2"]
+
+[sub_resource type="RectangleShape2D" id="Shape_trunk"]
+size = Vector2(26, 12)
+
+[node name="Palm" type="StaticBody2D" unique_id=1869255655]
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1294077380]
+position = Vector2(0, -10)
+texture = ExtResource("1_rbcf2")
+region_enabled = true
+region_rect = Rect2(32.77836, -1.5509071, 31.127556, 31.65514)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=395291764]
+shape = SubResource("Shape_trunk")

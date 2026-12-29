@@ -1,7 +1,8 @@
 using Godot;
 
 // Spawns enemies one at a time: when one dies, the next appears after a short delay.
-// Its Marker2D children are the possible places. The one farthest from the player is used.
+// The current room's SpawnPoints are the possible places. The one farthest from the player is used.
+// Kills are counted across all rooms.
 public partial class EnemySpawner : Node2D
 {
 	[Signal] public delegate void KillsChangedEventHandler(int kills, int total);
@@ -9,6 +10,7 @@ public partial class EnemySpawner : Node2D
 
 	[Export] public PackedScene EnemyScene { get; set; } = null!;
 	[Export] public Player Player { get; set; } = null!;
+	[Export] public RoomManager Rooms { get; set; } = null!;
 	[Export] public int Total { get; set; } = 3; // kills needed to win
 
 	public int Kills { get; private set; }
@@ -19,6 +21,23 @@ public partial class EnemySpawner : Node2D
 	{
 		_delay = GetNode<Timer>("Delay");
 		_delay.Timeout += OnDelayFinished;
+		Rooms.RoomChanged += OnRoomChanged;
+		Spawn();
+	}
+
+	// Enemies and dropped items stay behind with the old room. A new enemy waits in the new one.
+	private void OnRoomChanged(Room room)
+	{
+		foreach (Node child in GetChildren())
+		{
+			if (child != _delay)
+				child.QueueFree();
+		}
+
+		if (Kills >= Total)
+			return; // already won: the delay is about to open the win screen
+
+		_delay.Stop();
 		Spawn();
 	}
 
@@ -53,15 +72,12 @@ public partial class EnemySpawner : Node2D
 		Vector2 best = Vector2.Zero;
 		float bestDistance = -1f;
 
-		foreach (Node child in GetChildren())
+		foreach (Marker2D marker in Rooms.CurrentRoom.SpawnPoints)
 		{
-			if (child is not Marker2D marker)
-				continue;
-
 			float distance = marker.GlobalPosition.DistanceTo(Player.GlobalPosition);
 			if (distance > bestDistance)
 			{
-				best = marker.Position;
+				best = marker.GlobalPosition;
 				bestDistance = distance;
 			}
 		}
