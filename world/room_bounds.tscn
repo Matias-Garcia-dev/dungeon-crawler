@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_Left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_Right"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_Top"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="Shape_Bottom"]
+normal = Vector2(0, -1)
+
+[node name="Bounds" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="."]
+position = Vector2(0, 90)
+shape = SubResource("Shape_Left")
+
+[node name="Right" type="CollisionShape2D" parent="."]
+position = Vector2(320, 90)
+shape = SubResource("Shape_Right")
+
+[node name="Top" type="CollisionShape2D" parent="."]
+position = Vector2(160, 8)
+shape = SubResource("Shape_Top")
+
+[node name="Bottom" type="CollisionShape2D" parent="."]
+position = Vector2(160, 180)
+shape = SubResource("Shape_Bottom")

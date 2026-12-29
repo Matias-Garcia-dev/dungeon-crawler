@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/Hud.cs" id="1_hud"]
 [ext_resource type="Texture2D" uid="uid://b3edh3pldfhju" path="res://assets/Ninja Adventure - Asset Pack/Ui/Receptacle/Heart.png" id="2_heart"]
+[ext_resource type="Theme" path="res://ui/menu_theme.tres" id="3_theme"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -14,3 +15,17 @@ offset_top = 4.0
 offset_right = 52.0
 offset_bottom = 20.0
 theme_override_constants/separation = 0
+
+[node name="Kills" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -106.0
+offset_top = 8.0
+offset_right = -6.0
+offset_bottom = 16.0
+grow_horizontal = 0
+theme = ExtResource("3_theme")
+text = "SLIMES 0/3"
+horizontal_alignment = 2

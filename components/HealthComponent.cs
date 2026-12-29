@@ -23,4 +23,15 @@ public partial class HealthComponent : Node
 		Current = Mathf.Max(Current - amount, 0);
 		EmitSignal(SignalName.HealthChanged, Current, MaxHealth);
 	}
+
+	// Returns false if there was nothing to heal.
+	public bool Heal(int amount)
+	{
+		if (IsDead || Current >= MaxHealth)
+			return false;
+
+		Current = Mathf.Min(Current + amount, MaxHealth);
+		EmitSignal(SignalName.HealthChanged, Current, MaxHealth);
+		return true;
+	}
 }
